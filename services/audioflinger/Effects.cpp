@@ -2983,6 +2983,11 @@ static const effect_uuid_t SL_IID_DIRAC_ = { 0xec7178ec, 0xe5e1, 0x4432, 0xa3f4,
                                            { 0x46, 0x57, 0xe6, 0x79, 0x52, 0x10 } };
 const effect_uuid_t * const SL_IID_DIRAC = &SL_IID_DIRAC_;
 
+// ViperFx
+static const effect_uuid_t SL_V4A_RE_ = // 90380da3-8536-4744-a6a3-5731970e640f
+{ 0x90380da3, 0x8536, 0x4744, 0xa6a3, {0x57, 0x31, 0x97, 0x0e, 0x64, 0x0f} };
+const effect_uuid_t * const SL_V4A_RE = &SL_V4A_RE_;
+
 /* static */
 bool EffectChain::isEffectEligibleForBtNrecSuspend_l(const effect_uuid_t* type) {
     // Only NS and AEC are suspended when BtNRec is off
@@ -2999,11 +3004,11 @@ bool EffectChain::isEffectEligibleForSuspend(const effect_descriptor_t& desc)
     if ((desc.flags & EFFECT_FLAG_NOT_ELIGIBLE_SUSPEND) ||
         ((mSessionId == AUDIO_SESSION_OUTPUT_MIX) &&
          (((desc.flags & EFFECT_FLAG_TYPE_MASK) == EFFECT_FLAG_TYPE_AUXILIARY) ||
-          (desc.flags & EFFECT_FLAG_NOT_ELIGIBLE_SUSPEND) ||
           (memcmp(&desc.type, SL_IID_VISUALIZATION, sizeof(effect_uuid_t)) == 0) ||
           (memcmp(&desc.type, SL_IID_VOLUME, sizeof(effect_uuid_t)) == 0) ||
           (memcmp(&desc.type, SL_IID_DAP, sizeof(effect_uuid_t)) == 0) ||
           (memcmp(&desc.type, SL_IID_DIRAC, sizeof(effect_uuid_t)) == 0) ||
+          (memcmp(&desc.type, SL_V4A_RE, sizeof(effect_uuid_t)) == 0) ||
           (memcmp(&desc.type, SL_IID_DYNAMICSPROCESSING, sizeof(effect_uuid_t)) == 0)))) {
         return false;
     }
