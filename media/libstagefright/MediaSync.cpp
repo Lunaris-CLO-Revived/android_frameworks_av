@@ -720,6 +720,13 @@ void MediaSync::onFrameAvailableFromInput() {
 }
 
 void MediaSync::renderOneBufferItem_l(const BufferItem &bufferItem) {
+    if (!mOutput) {
+        // If the output has been abandoned, move on.
+        ALOGD("output is abandoned");
+        onAbandoned_l(false /* isInput */);
+        return;
+    }
+
 #if COM_ANDROID_GRAPHICS_LIBGUI_FLAGS(WB_MEDIA_MIGRATION)
     mOutput->setBuffersTimestamp(bufferItem.mIsAutoTimestamp ?
             NATIVE_WINDOW_TIMESTAMP_AUTO : bufferItem.mTimestamp);
